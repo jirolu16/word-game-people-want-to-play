@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LETTERFALL — catch the rain, spell the word</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="LETTERFALL word game">
+
+  <!-- HOW TO PLAY: the cover screen. Rules, controls and the twist live here. -->
+  <section id="screen-howto" class="screen" aria-label="How to play">
+    <p class="kicker">A WORD GAME IN THE RAIN</p>
+    <h1>LETTER<span>FALL</span></h1>
+    <p class="tagline">Letters rain from the sky. Catch them in order and spell the hidden word before the well floods.</p>
+    <div class="twist">
+      <strong>THE TWIST: letters have weight.</strong>
+      Vowels drift down slowly. Consonants plunge fast. Grab the quick ones first, or they are gone —
+      and every wrong catch raises the flood one level. Five levels and the well drowns your game.
+    </div>
+    <ol class="rules">
+      <li><b>Read the clue.</b> Each round hides one word from 6 themes.</li>
+      <li><b>Catch letters in order.</b> Click a falling letter, or press its key on the keyboard. Only letters on screen can be caught.</li>
+      <li><b>Wrong catch = flood +1, heart −1.</b> Three hearts. Finish all 10 rounds.</li>
+      <li><b>Streaks pay.</b> Spell words without a miss and the bonus grows.</li>
+    </ol>
+    <p class="contents">120 words &middot; 6 themes &middot; 10 rounds &middot; 3 hearts &middot; 1 flood to beat</p>
+    <p class="controls">CONTROLS — Mouse: click a falling letter &middot; Keyboard: A–Z to catch, Enter to start, P to pause</p>
+    <button id="btn-start" type="button">▶ START — ROUND 1 OF 10</button>
+    <p class="fine">No install, no network. Runs offline in desktop Chrome.</p>
+  </section>
+
+  <!-- PLAY: the round in progress. -->
+  <section id="screen-play" class="screen hidden" aria-label="Playing">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">ROUND</span><span id="hud-round" class="hud-value">1 / 10</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">×0</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">75</span></div>
+      <div class="hud-box"><span class="hud-label">HEARTS</span><span id="hud-hearts" class="hud-value">♥♥♥</span></div>
+    </header>
+    <div class="clue-bar">
+      <span class="clue-theme" id="clue-theme">ANIMALS</span>
+      <span class="clue-text" id="clue-text">A striped big cat</span>
+    </div>
+    <div id="word-row" class="word-row" aria-label="Word to spell"></div>
+    <p id="feedback" class="feedback" role="status">Catch the letters in order!</p>
+    <div id="well" class="well" aria-label="Falling letters">
+      <div id="flood" class="flood" aria-hidden="true"></div>
+    </div>
+    <footer class="play-foot">
+      <span id="flood-label">FLOOD 0 / 5 — vowels drift, consonants plunge</span>
+      <button id="btn-pause" type="button">II PAUSE (P)</button>
+    </footer>
+  </section>
+
+  <!-- PAUSED -->
+  <section id="screen-paused" class="screen hidden" aria-label="Paused">
+    <h2>PAUSED</h2>
+    <p class="tagline">The rain is holding. Take a breath.</p>
+    <button id="btn-resume" type="button">▶ RESUME (P)</button>
+    <button id="btn-quit" type="button" class="ghost">QUIT TO HOW-TO-PLAY</button>
+  </section>
+
+  <!-- END OF GAME -->
+  <section id="screen-end" class="screen hidden" aria-label="Game over">
+    <p class="kicker">THE RAIN STOPS</p>
+    <h2 id="end-title">GAME OVER</h2>
+    <p id="end-line" class="tagline">You spelled 0 of 10 words.</p>
+    <div class="results">
+      <div class="result-box"><span class="hud-label">FINAL SCORE</span><span id="end-score" class="result-value">0</span></div>
+      <div class="result-box"><span class="hud-label">WORDS SPELLED</span><span id="end-words" class="result-value">0 / 10</span></div>
+      <div class="result-box"><span class="hud-label">BEST STREAK</span><span id="end-streak" class="result-value">0</span></div>
+      <div class="result-box"><span class="hud-label">ACCURACY</span><span id="end-accuracy" class="result-value">0%</span></div>
+    </div>
+    <p id="end-words-list" class="end-list"></p>
+    <button id="btn-again" type="button">↻ PLAY AGAIN (R)</button>
+    <button id="btn-howto" type="button" class="ghost">HOW TO PLAY</button>
+  </section>
+
+</main>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
